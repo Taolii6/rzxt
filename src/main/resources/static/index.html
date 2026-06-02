@@ -1,0 +1,36 @@
+<!-- //这里是新用户输入界面 -->
+<!DOCTYPE html>
+
+<html>
+<head>
+<script>
+//检查是否登录
+
+if(sessionStorage.getItem("isLoggedIn")!=="true")
+	
+	{alert("请先登录！")
+	window.location.href="login.html"}
+
+/* if(localStorage.getItem("role")==="admin"){
+	
+	const back=document.createElement("button")
+	back.textContent='返回管理界面'
+	logout.appendChild("back")
+} 
+else {
+	alert('no')
+} */
+</script>
+<meta charset="UTF-8">
+<title>新用户页面</title>
+</head>
+<body>
+<h1 id='tit'>新日志学习系统<button id='logout'>退出登录</button></h1>
+<div id='list'></div>
+<input id='inlog'placeholder="在此输入新的日志" style='padding:36px'>
+<button id='pobut'>提交</button>
+<script src="./index.js" ></script>
+
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!-- //这里是新管理员输入界面 -->
+<!DOCTYPE html>
+
+<html>
+<head>
+<script>
+//检查是否登录
+/* alert(localStorage.getItem("role")) */
+if(sessionStorage.getItem("isLoggedIn")!=="true")
+	{alert("请先登录！")
+	window.location.href="login.html"}
+else if(sessionStorage.getItem("role")!=="admin")
+	{alert("不好意思您非管理员")
+	window.location.href="login.html"}
+</script>
+<meta charset="UTF-8">
+<title>新管理员页面</title>
+</head>
+<body>
+<h1>欢迎来到管理员系统<button id='logout'>退出登录</button></h1>
+<button id='falll'>查询所有日志</button>
+<button id='fallu'>查询所有用户</button>
+<button id="inlog">编辑我的日志</button>
+<div id='list'></div>
+<div id='ulist'></div>
+
+
+
+
+
+
+
+<script src="./admin.js" ></script>
+
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.0.5'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+description = 'Demo project for Spring Boot'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	compileOnly 'org.projectlombok:lombok'
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-thymeleaf-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	
+	// ... 原有的依赖保持不变 ...
+
+    // 1. 添加 Spring Data JPA (包含 Hibernate 和 Jakarta Persistence)
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // 2. 添加数据库驱动 (这里以 H2 内存数据库为例，方便快速测试)
+/*    runtimeOnly 'com.h2database:h2'*/
+    
+    // 如果你使用的是 MySQL，请改用这一行：
+    // runtimeOnly 'com.mysql:mysql-connector-j'
+    // ... 其他依赖 ...
+
+    // 添加这一行：MySQL 驱动
+    runtimeOnly 'com.mysql:mysql-connector-j'
+    
+
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
